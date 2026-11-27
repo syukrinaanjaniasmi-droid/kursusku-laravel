@@ -11,31 +11,41 @@ class CourseController extends Controller
 {
     public function index(Request $request)
     {
-        $search = trim((string) $request->query('q'));
-        $status = trim((string) $request->query('status'));
+        $search = trim((string) $request->query('q', ''));
+
+        $status = trim((string) $request->query('status', ''));
 
         $allowedStatuses = ['open', 'closed', 'draft'];
 
         $courses = Course::query()
+
+            // PENCARIAN KODE DAN NAMA KURSUS
             ->when($search !== '', function ($query) use ($search) {
+
                 $query->where(function ($q) use ($search) {
+
                     $q->where('code', 'like', "%{$search}%")
                       ->orWhere('name', 'like', "%{$search}%");
+
                 });
+
             })
+
             ->when(
                 in_array($status, $allowedStatuses, true),
+
                 function ($query) use ($status) {
+
                     $query->where('status', $status);
+
                 }
             )
-            ->orderBy('name')
-            ->paginate(10)
-            ->withQueryString();
 
-        if ($request->boolean('partial')) {
-            return view('courses._results', compact('courses'));
-        }
+            ->orderBy('name')
+
+            ->paginate(10)
+
+            ->withQueryString();
 
         return view('courses.index', compact(
             'courses',
