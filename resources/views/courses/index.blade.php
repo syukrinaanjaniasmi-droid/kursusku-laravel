@@ -59,7 +59,15 @@
                 <h1 class="h3 mb-1">Daftar Kursus</h1>
                 <p class="text-muted mb-0">Data diambil dari MySQL melalui Eloquent.</p>
             </div>
-            <a href="{{ route('courses.create') }}" class="btn btn-primary">+ Tambah Kursus</a>
+
+            {{-- Tombol Tambah Kursus: hanya untuk ADMIN --}}
+            @auth
+                @if (auth()->user()->role === 'admin')
+                    <a href="{{ route('courses.create') }}" class="btn btn-primary">
+                        + Tambah Kursus
+                    </a>
+                @endif
+            @endauth
         </div>
 
         {{-- PESAN SUKSES --}}

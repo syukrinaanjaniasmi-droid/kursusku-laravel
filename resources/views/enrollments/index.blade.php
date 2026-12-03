@@ -95,6 +95,7 @@
         text-transform: uppercase;
         letter-spacing: .1em;
         padding: 0 16px 4px;
+        white-space: nowrap;
     }
     .enr-table tbody tr {
         background: #fff;
@@ -133,6 +134,13 @@
         align-items: center;
         justify-content: center;
         flex-shrink: 0;
+    }
+    .enr-photo {
+        width: 42px; height: 42px;
+        border-radius: 50%;
+        object-fit: cover;
+        flex-shrink: 0;
+        border: 2px solid #e6efff;
     }
     .enr-course {
         background: #e6efff;
@@ -177,16 +185,16 @@
 
     {{-- Banner --}}
     <div class="enr-hero mb-4">
-        <span class="enr-tag">Pertemuan 12 &bull; Relational Core</span>
+        <span class="enr-tag">&bull; Data pembelajaran</span>
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mt-3">
             <div>
-                <h2 class="fw-bold mb-1">Laporan Enrollment KursusKu</h2>
+                <h2 class="fw-bold mb-1">Data pendaftaran KursusKu</h2>
                 <p class="mb-0 opacity-75">
                     Siapa mengikuti kursus apa, dirangkai dari tabel participants, courses, dan enrollments.
                 </p>
             </div>
             <a href="{{ route('enrollments.create') }}" class="enr-btn">
-                + Tambah Enrollment
+                + Tambah pendaftaran
             </a>
         </div>
     </div>
@@ -227,9 +235,12 @@
                 <thead>
                     <tr>
                         <th>No</th>
-                        <th>Participant</th>
+                        <th>Foto</th>
+                        <th>Nama Lengkap</th>
+                        <th>Email</th>
+                        <th>Nomor HP</th>
                         <th>Course</th>
-                        <th>Start Date</th>
+                        <th>Tanggal Daftar</th>
                         <th>Status</th>
                     </tr>
                 </thead>
@@ -239,43 +250,54 @@
                         <tr>
                             <td><span class="enr-no">{{ $loop->iteration }}</span></td>
 
+                            {{-- Foto --}}
                             <td>
-                                <div class="d-flex align-items-center gap-3">
+                                @if ($enrollment->participant?->photo)
+                                    <img src="{{ asset('storage/' . $enrollment->participant->photo) }}"
+                                         alt="{{ $enrollment->participant->name }}"
+                                         class="enr-photo">
+                                @else
                                     <span class="enr-avatar">
                                         {{ strtoupper(substr($enrollment->participant?->name ?? '?', 0, 1)) }}
                                     </span>
-                                    <div>
-                                        <div class="fw-semibold">
-                                            {{ $enrollment->participant?->name ?? '-' }}
-                                        </div>
-                                        <small class="text-secondary">
-                                            {{ $enrollment->participant?->email }}
-                                        </small>
-                                    </div>
-                                </div>
+                                @endif
                             </td>
 
+                            {{-- Nama --}}
+                            <td class="fw-semibold">
+                                {{ $enrollment->participant?->name ?? '-' }}
+                            </td>
+
+                            {{-- Email --}}
+                            <td class="text-secondary">
+                                {{ $enrollment->participant?->email ?? '-' }}
+                            </td>
+
+                            {{-- Nomor HP --}}
+                            <td>
+                                {{ $enrollment->participant?->phone ?: '-' }}
+                            </td>
+
+                            {{-- Course --}}
                             <td>
                                 <span class="enr-course">
                                     {{ $enrollment->course?->name ?? '-' }}
                                 </span>
                             </td>
 
+                            {{-- Tanggal daftar --}}
                             <td>
-                                @if ($enrollment->course?->start_date)
-                                    {{ \Carbon\Carbon::parse($enrollment->course->start_date)->format('d M Y') }}
-                                @else
-                                    -
-                                @endif
+                                {{ $enrollment->created_at?->format('d M Y') ?? '-' }}
                             </td>
 
+                            {{-- Status --}}
                             <td>
                                 <span class="enr-status">{{ $enrollment->status }}</span>
                             </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="5" class="enr-empty">
+                            <td colspan="8" class="enr-empty">
                                 Belum ada enrollment. Klik "Tambah Enrollment" untuk memulai.
                             </td>
                         </tr>

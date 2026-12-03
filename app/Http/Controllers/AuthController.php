@@ -39,17 +39,19 @@ class AuthController extends Controller
         }
 
         Auth::login($user, $request->boolean('remember'));
+
         $request->session()->regenerate();
-        return redirect()->route('profile')
+
+        return redirect()->route('dashboard')
             ->with('success', 'Login berhasil! Selamat datang.');
     }
 
-        public function profile()
-        {
-            return view('auth.profile', [
-                'user' => Auth::user()
-            ]);
-        }
+    public function profile()
+    {
+        return view('auth.profile', [
+            'user' => Auth::user()
+        ]);
+    }
 
     public function logout(Request $request)
     {

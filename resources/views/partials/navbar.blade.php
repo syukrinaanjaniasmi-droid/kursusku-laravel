@@ -147,10 +147,10 @@
                     </a>
                 </li>
 
-                {{-- PENDAFTARAN --}}
+                {{-- PENDAFTARAN (halaman publik /registrasi) --}}
                 <li class="nav-item">
-                    <a class="nav-link {{ request()->routeIs('enrollments.create') ? 'active' : '' }}"
-                       href="{{ route('enrollments.create') }}">
+                    <a class="nav-link {{ request()->routeIs('public.registration.*') ? 'active' : '' }}"
+                       href="{{ route('public.registration.create') }}">
                         <i class="bi bi-person-plus"></i>
                         Pendaftaran
                     </a>
@@ -161,21 +161,21 @@
                     <a class="nav-link {{ request()->routeIs('courses.*') ? 'active' : '' }}"
                        href="{{ route('courses.index') }}">
                         <i class="bi bi-book"></i>
-                        Course
-                    </a>
-                </li>
-
-                {{-- ENROLLMENT --}}
-                <li class="nav-item">
-                    <a class="nav-link {{ request()->routeIs('enrollments.index') ? 'active' : '' }}"
-                       href="{{ route('enrollments.index') }}">
-                        <i class="bi bi-clipboard-check"></i>
-                        Enrollment
+                        Kursus
                     </a>
                 </li>
 
                 {{-- JIKA SUDAH LOGIN --}}
                 @auth
+
+                    {{-- ENROLLMENT (khusus admin/operator yang login) --}}
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('enrollments.*') ? 'active' : '' }}"
+                           href="{{ route('enrollments.index') }}">
+                            <i class="bi bi-clipboard-check"></i>
+                            Laporan
+                        </a>
+                    </li>
 
                     {{-- DASHBOARD --}}
                     <li class="nav-item">
@@ -193,6 +193,13 @@
                             <i class="bi bi-person-circle"></i>
                             Profil Saya
                         </a>
+                    </li>
+
+                    {{-- LABEL ROLE --}}
+                    <li class="nav-item">
+                        <span class="badge rounded-pill {{ auth()->user()->role === 'admin' ? 'bg-warning text-dark' : 'bg-primary' }}">
+                            {{ strtoupper(auth()->user()->role) }}
+                        </span>
                     </li>
 
                     {{-- LOGOUT --}}

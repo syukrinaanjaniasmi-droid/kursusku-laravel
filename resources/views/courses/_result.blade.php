@@ -75,24 +75,32 @@
                                             Detail
                                         </a>
 
-                                        <a href="{{ route('courses.edit', $course) }}"
-                                           class="btn btn-sm btn-warning">
-                                            Edit
-                                        </a>
+                                        @auth
+                                            {{-- EDIT: admin dan operator --}}
+                                            @if (in_array(auth()->user()->role, ['admin', 'operator']))
+                                                <a href="{{ route('courses.edit', $course) }}"
+                                                   class="btn btn-sm btn-warning">
+                                                    Edit
+                                                </a>
+                                            @endif
 
-                                        <form method="POST"
-                                              action="{{ route('courses.destroy', $course) }}"
-                                              onsubmit="return confirm('Apakah kamu yakin ingin menghapus kursus ini?')">
+                                            {{-- HAPUS: hanya admin --}}
+                                            @if (auth()->user()->role === 'admin')
+                                                <form method="POST"
+                                                      action="{{ route('courses.destroy', $course) }}"
+                                                      onsubmit="return confirm('Apakah kamu yakin ingin menghapus kursus ini?')">
 
-                                            @csrf
-                                            @method('DELETE')
+                                                    @csrf
+                                                    @method('DELETE')
 
-                                            <button type="submit"
-                                                    class="btn btn-sm btn-danger">
-                                                Hapus
-                                            </button>
+                                                    <button type="submit"
+                                                            class="btn btn-sm btn-danger">
+                                                        Hapus
+                                                    </button>
 
-                                        </form>
+                                                </form>
+                                            @endif
+                                        @endauth
 
                                     </div>
 

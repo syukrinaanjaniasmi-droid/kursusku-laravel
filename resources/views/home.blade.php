@@ -25,11 +25,13 @@
 
             <div class="d-flex flex-wrap gap-2">
 
-                <a href="{{ route('enrollments.create') }}"
+                {{-- PENDAFTARAN VISITOR --}}
+                <a href="{{ route('public.registration.create') }}"
                    class="btn btn-primary">
                     Daftar Kursus
                 </a>
 
+                {{-- MELIHAT DAFTAR KURSUS --}}
                 <a href="{{ route('courses.index') }}"
                    class="btn btn-outline-primary">
                     Lihat Daftar Kursus
@@ -54,6 +56,7 @@
     </div>
 </section>
 
+{{-- PROGRAM KURSUS --}}
 <section class="course-section">
 
     <div class="section-head">
@@ -64,17 +67,15 @@
 
         <a href="{{ route('courses.index') }}"
            class="btn btn-sm btn-outline-primary">
-            Kelola Kursus
+            Lihat Semua Kursus
         </a>
 
     </div>
 
-    {{-- DUA KOTAK DALAM SATU BARIS --}}
     <div class="row g-4">
 
         @forelse ($featured as $course)
 
-            {{-- SETIAP KOTAK MENGGUNAKAN 6 KOLOM --}}
             <div class="col-12 col-md-6">
 
                 <article class="card course-card h-100">
