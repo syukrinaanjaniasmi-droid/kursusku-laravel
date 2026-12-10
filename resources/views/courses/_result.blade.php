@@ -11,6 +11,7 @@
 
                     <thead>
                         <tr>
+                            <th>Icon</th>
                             <th>Kode</th>
                             <th>Nama</th>
                             <th>Biaya</th>
@@ -27,6 +28,21 @@
 
                             <tr>
 
+                                {{-- ICON --}}
+                                <td>
+                                    @if ($course->icon_url)
+                                        <img src="{{ $course->icon_url }}"
+                                             alt="Icon {{ $course->name }}"
+                                             width="44" height="44"
+                                             style="object-fit:cover;border-radius:10px">
+                                    @else
+                                        <span class="d-inline-flex align-items-center justify-content-center fw-bold text-white"
+                                              style="width:44px;height:44px;border-radius:10px;background:#2563eb">
+                                            {{ strtoupper(substr($course->name, 0, 1)) }}
+                                        </span>
+                                    @endif
+                                </td>
+
                                 <td>{{ $course->code }}</td>
 
                                 <td>{{ $course->name }}</td>
@@ -35,7 +51,8 @@
                                     Rp {{ number_format($course->fee, 0, ',', '.') }}
                                 </td>
 
-                                <td>{{ $course->quota }}</td>
+                                {{-- KUOTA: terisi / total --}}
+                                <td>{{ $course->enrollments_count ?? 0 }} / {{ $course->quota }}</td>
 
                                 <td>
                                     {{ $course->start_date?->format('d/m/Y') }}
@@ -112,7 +129,7 @@
 
                             <tr>
 
-                                <td colspan="7"
+                                <td colspan="8"
                                     class="text-center text-muted py-4">
 
                                     @if ($search !== '' || $status !== '')

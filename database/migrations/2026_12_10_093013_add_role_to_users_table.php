@@ -10,13 +10,13 @@ return new class extends Migration
     {
         if (!Schema::hasColumn('users', 'role')) {
             Schema::table('users', function (Blueprint $table) {
-                $table->string('role')->default('operator')->after('password');
+                $table->string('role', 20)->default('admin');
             });
         }
     }
 
     public function down(): void
     {
-        // Kolom role sudah ada sebelumnya, jadi tidak dihapus.
+        //
     }
 };

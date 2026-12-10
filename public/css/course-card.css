@@ -1,0 +1,106 @@
+/* =========================================================
+   KARTU KURSUS (beranda): cover di atas + icon menimpa cover
+   ========================================================= */
+
+.course-card {
+    overflow: hidden;               /* cover ikut membulat mengikuti kartu */
+}
+
+/* ---------- COVER ---------- */
+.course-cover {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;           /* rasio tetap, tidak melompat saat loading */
+    max-height: 190px;
+    background: linear-gradient(135deg, #2563eb, #60a5fa);
+    overflow: hidden;
+}
+
+.course-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;              /* gambar dipotong rapi, tidak gepeng */
+    display: block;
+}
+
+/* Cover kosong (kursus belum upload cover) */
+.course-cover-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255, 255, 255, .85);
+    font-size: 2.5rem;
+}
+
+/* ---------- ICON ---------- */
+.course-icon {
+    width: 64px;
+    height: 64px;
+    flex-shrink: 0;
+    border-radius: 14px;
+    object-fit: cover;
+    background: #fff;
+    border: 3px solid #fff;
+    box-shadow: 0 4px 12px rgba(20, 43, 89, .18);
+}
+
+/* Icon menimpa batas bawah cover (hanya kalau ada cover) */
+.course-icon-float {
+    position: absolute;
+    left: 18px;
+    bottom: -26px;
+    z-index: 2;
+}
+
+/* Icon kosong: kotak biru berisi huruf pertama nama kursus */
+.course-icon-fallback {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #2563eb;
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.5rem;
+}
+
+/* ---------- ISI KARTU ---------- */
+.course-card .course-body {
+    padding: 14px 18px 18px;
+}
+
+/* beri ruang untuk icon yang menimpa cover */
+.course-card .course-cover + .course-body {
+    padding-top: 34px;
+}
+
+/* Tanpa cover: icon sejajar dengan teks */
+.course-card .course-body-row {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+}
+
+.course-title a:hover {
+    color: #2563eb !important;
+}
+
+/* ---------- HP ---------- */
+@media (max-width: 767px) {
+    .course-cover {
+        max-height: 170px;
+    }
+
+    .course-icon {
+        width: 56px;
+        height: 56px;
+    }
+
+    .course-icon-float {
+        left: 14px;
+        bottom: -22px;
+    }
+
+    .course-card .course-cover + .course-body {
+        padding-top: 30px;
+    }
+}

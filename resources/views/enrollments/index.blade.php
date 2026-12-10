@@ -169,6 +169,20 @@
         background: #0ea5e9;
         box-shadow: 0 0 0 4px rgba(14, 165, 233, .25);
     }
+    .enr-delete {
+        background: #fee2e2;
+        color: #b91c1c;
+        border: 0;
+        border-radius: 999px;
+        padding: 6px 16px;
+        font-size: .85rem;
+        font-weight: 600;
+        transition: background .15s, transform .15s;
+    }
+    .enr-delete:hover {
+        background: #fecaca;
+        transform: translateY(-1px);
+    }
     .enr-empty {
         text-align: center;
         color: #5b6b8c;
@@ -242,6 +256,7 @@
                         <th>Course</th>
                         <th>Tanggal Daftar</th>
                         <th>Status</th>
+                        <th>Aksi</th>
                     </tr>
                 </thead>
 
@@ -294,10 +309,21 @@
                             <td>
                                 <span class="enr-status">{{ $enrollment->status }}</span>
                             </td>
+
+                            {{-- Aksi --}}
+                            <td>
+                                <form method="POST"
+                                      action="{{ route('enrollments.destroy', $enrollment) }}"
+                                      onsubmit="return confirm('Hapus pendaftaran ini?')">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="enr-delete">Hapus</button>
+                                </form>
+                            </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="8" class="enr-empty">
+                            <td colspan="9" class="enr-empty">
                                 Belum ada enrollment. Klik "Tambah Enrollment" untuk memulai.
                             </td>
                         </tr>

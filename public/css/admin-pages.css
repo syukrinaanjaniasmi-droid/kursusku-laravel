@@ -1,0 +1,340 @@
+/* =========================================================
+   admin-pages.css  (versi 2)
+   Audit Log, Data Peserta, Edit Peserta
+   ========================================================= */
+
+:root {
+    --ap-navy: #0b2a66;
+    --ap-blue-dark: #123b88;
+    --ap-blue: #0754c9;
+    --ap-sky: #38bdf8;
+    --ap-soft: #eef4ff;
+    --ap-text: #172d55;
+    --ap-muted: #64748b;
+    --ap-border: #dbe6fb;
+    --ap-green: #16a34a;
+    --ap-amber: #f59e0b;
+    --ap-red: #ef4444;
+    --ap-radius: 20px;
+    --ap-shadow: 0 10px 30px rgba(18, 59, 136, .10);
+}
+
+.ap-page {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 26px 0 48px;
+}
+
+/* ---------- Banner judul halaman ---------- */
+.ap-hero {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 28px 30px;
+    margin-bottom: 22px;
+    border-radius: var(--ap-radius);
+    color: #fff;
+    background: linear-gradient(120deg, var(--ap-navy) 0%, var(--ap-blue) 60%, var(--ap-sky) 130%);
+    box-shadow: var(--ap-shadow);
+}
+
+.ap-hero::before,
+.ap-hero::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .08);
+}
+.ap-hero::before { width: 240px; height: 240px; right: -60px; top: -90px; }
+.ap-hero::after  { width: 150px; height: 150px; right: 140px; bottom: -80px; }
+
+.ap-hero > * { position: relative; z-index: 1; }
+
+.ap-hero-main { display: flex; align-items: center; gap: 16px; }
+
+.ap-hero-icon {
+    width: 56px;
+    height: 56px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, .18);
+    border: 1px solid rgba(255, 255, 255, .3);
+    backdrop-filter: blur(4px);
+}
+
+.ap-title { margin: 0; font-size: 1.65rem; font-weight: 800; color: #fff; }
+.ap-subtitle { margin: 4px 0 0; font-size: .92rem; color: rgba(255, 255, 255, .82); }
+
+/* ---------- Kartu ringkasan ---------- */
+.ap-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.ap-stat {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px;
+    background: #fff;
+    border: 1px solid var(--ap-border);
+    border-radius: 18px;
+    box-shadow: var(--ap-shadow);
+}
+
+.ap-stat-icon {
+    width: 46px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    border-radius: 14px;
+    color: #fff;
+    background: var(--c, var(--ap-blue));
+}
+
+.ap-stat-label {
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--ap-muted);
+}
+
+.ap-stat-value { font-size: 1.6rem; font-weight: 800; line-height: 1.1; color: var(--ap-text); }
+
+/* ---------- Kartu ---------- */
+.ap-card {
+    background: #fff;
+    border: 1px solid var(--ap-border);
+    border-radius: var(--ap-radius);
+    box-shadow: var(--ap-shadow);
+    padding: 22px;
+    margin-bottom: 22px;
+}
+
+.ap-card-title {
+    margin: 0 0 14px;
+    font-size: .95rem;
+    font-weight: 800;
+    color: var(--ap-blue-dark);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* ---------- Filter / pencarian ---------- */
+.ap-filter {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 14px;
+    align-items: end;
+}
+
+.ap-filter label,
+.ap-field label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: .72rem;
+    font-weight: 800;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    color: var(--ap-muted);
+}
+
+.ap-filter input,
+.ap-filter select,
+.ap-search input,
+.ap-field input {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1.5px solid var(--ap-border);
+    border-radius: 12px;
+    background: var(--ap-soft);
+    color: var(--ap-text);
+    font-size: .92rem;
+    transition: border-color .15s, box-shadow .15s, background .15s;
+}
+
+.ap-filter input:focus,
+.ap-filter select:focus,
+.ap-search input:focus,
+.ap-field input:focus {
+    outline: none;
+    background: #fff;
+    border-color: var(--ap-blue);
+    box-shadow: 0 0 0 4px rgba(7, 84, 201, .14);
+}
+
+.ap-filter-actions { display: flex; gap: 8px; }
+.ap-search { display: flex; gap: 10px; flex-wrap: wrap; }
+.ap-search input { flex: 1 1 260px; width: auto; }
+
+/* ---------- Tombol ---------- */
+.ap-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 10px 18px;
+    border: 0;
+    border-radius: 12px;
+    font-size: .9rem;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
+}
+.ap-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 14px rgba(15, 31, 69, .18); }
+.ap-btn:active { transform: translateY(0); box-shadow: none; }
+
+.ap-btn-primary { color: #fff; background: linear-gradient(100deg, var(--ap-blue-dark), var(--ap-blue)); }
+.ap-btn-light   { color: var(--ap-blue-dark); background: #fff; border: 1.5px solid var(--ap-border); }
+.ap-btn-glass   { color: #fff; background: rgba(255, 255, 255, .18); border: 1px solid rgba(255, 255, 255, .35); }
+.ap-btn-warning { color: #fff; background: linear-gradient(100deg, #d97706, var(--ap-amber)); }
+.ap-btn-danger  { color: #fff; background: linear-gradient(100deg, #dc2626, var(--ap-red)); }
+.ap-btn-sm { padding: 7px 12px; font-size: .8rem; border-radius: 10px; }
+
+/* ---------- Tabel ---------- */
+.ap-table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--ap-border);
+    border-radius: 14px;
+}
+
+.ap-table { width: 100%; margin: 0; border-collapse: separate; border-spacing: 0; font-size: .9rem; background: #fff; }
+
+.ap-table thead th {
+    position: sticky;
+    top: 0;
+    padding: 13px 16px;
+    text-align: left;
+    white-space: nowrap;
+    font-size: .72rem;
+    font-weight: 800;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--ap-blue-dark);
+    background: var(--ap-soft);
+    border-bottom: 2px solid var(--ap-border);
+}
+
+.ap-table tbody td {
+    padding: 14px 16px;
+    vertical-align: middle;
+    color: var(--ap-text);
+    border-bottom: 1px solid #eef3fc;
+}
+
+.ap-table tbody tr { transition: background .12s; }
+.ap-table tbody tr:hover { background: #f5f9ff; }
+.ap-table tbody tr:last-child td { border-bottom: 0; }
+
+.ap-empty { padding: 44px 16px !important; text-align: center; color: var(--ap-muted); }
+.ap-nowrap { white-space: nowrap; }
+.ap-time-date { font-weight: 700; }
+.ap-time-hour { font-size: .78rem; color: var(--ap-muted); }
+
+/* ---------- Badge ---------- */
+.ap-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: .72rem;
+    font-weight: 800;
+    letter-spacing: .04em;
+    color: var(--b, var(--ap-muted));
+    background: color-mix(in srgb, var(--b, var(--ap-muted)) 13%, white);
+}
+.ap-badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--b, var(--ap-muted)); }
+
+.ap-badge-create { --b: var(--ap-green); }
+.ap-badge-update { --b: #d97706; }
+.ap-badge-delete { --b: var(--ap-red); }
+.ap-badge-login, .ap-badge-logout, .ap-badge-change_password, .ap-badge-info { --b: var(--ap-blue); }
+.ap-role-admin    { --b: #b45309; }
+.ap-role-operator { --b: var(--ap-blue); }
+
+/* ---------- Detail perubahan ---------- */
+.ap-details summary {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    list-style: none;
+    font-size: .78rem;
+    font-weight: 700;
+    color: var(--ap-blue);
+    background: var(--ap-soft);
+}
+.ap-details summary::-webkit-details-marker { display: none; }
+
+.ap-details pre {
+    margin: 6px 0 10px;
+    padding: 12px;
+    max-width: 320px;
+    overflow: auto;
+    border-radius: 10px;
+    font-size: .74rem;
+    background: #0f1f45;
+    color: #dbe8ff;
+}
+.ap-details .ap-old { color: var(--ap-red); font-weight: 800; font-size: .76rem; }
+.ap-details .ap-new { color: var(--ap-green); font-weight: 800; font-size: .76rem; }
+
+/* ---------- Avatar peserta ---------- */
+.ap-user { display: flex; align-items: center; gap: 12px; }
+
+.ap-avatar {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    object-fit: cover;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    color: #fff;
+    background: linear-gradient(135deg, var(--ap-blue-dark), var(--ap-sky));
+    box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--ap-border);
+}
+
+.ap-user-name { font-weight: 700; }
+.ap-user-email { font-size: .8rem; color: var(--ap-muted); }
+
+.ap-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.ap-actions form { margin: 0; }
+
+/* ---------- Form ---------- */
+.ap-form-card { max-width: 640px; margin: 0 auto 22px; }
+.ap-field { margin-bottom: 18px; }
+.ap-field .ap-error { display: block; margin-top: 6px; font-size: .82rem; color: var(--ap-red); }
+.ap-form-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 10px; }
+
+/* ---------- Paginasi ---------- */
+.ap-pagination { display: flex; justify-content: center; margin-top: 18px; }
+.ap-pagination .pagination { margin: 0; gap: 4px; }
+.ap-pagination .page-link { border-radius: 10px !important; border: 1px solid var(--ap-border); color: var(--ap-blue-dark); }
+.ap-pagination .active .page-link { color: #fff; border-color: var(--ap-blue); background: var(--ap-blue); }
+
+@media (max-width: 576px) {
+    .ap-hero { padding: 22px 18px; }
+    .ap-title { font-size: 1.3rem; }
+    .ap-card { padding: 16px; }
+    .ap-form-actions { flex-direction: column-reverse; }
+    .ap-form-actions .ap-btn { width: 100%; }
+}

@@ -2,6 +2,10 @@
 
 @section('title', 'Beranda - KursusKu')
 
+@section('styles')
+    <link rel="stylesheet" href="{{ asset('css/course-card.css') }}">
+@endsection
+
 @section('content')
 
 <section class="hero-section">
@@ -80,21 +84,69 @@
 
                 <article class="card course-card h-100">
 
-                    <div class="card-body">
+                    @if ($course->cover_url)
+                        {{-- ADA COVER: icon menimpa batas bawah cover --}}
+                        <div class="course-cover">
+                            <img src="{{ $course->cover_url }}"
+                                 alt="Cover {{ $course->name }}"
+                                 loading="lazy">
 
-                        <small class="course-code">
-                            {{ $course['code'] }}
-                        </small>
+                            @if ($course->icon_url)
+                                <img src="{{ $course->icon_url }}"
+                                     alt="Icon {{ $course->name }}"
+                                     class="course-icon course-icon-float">
+                            @else
+                                <span class="course-icon course-icon-float course-icon-fallback">
+                                    {{ strtoupper(substr($course->name, 0, 1)) }}
+                                </span>
+                            @endif
+                        </div>
 
-                        <h3 class="h5 course-title">
-                            {{ $course['name'] }}
-                        </h3>
+                        <div class="course-body">
+                            <small class="course-code">{{ $course->code }}</small>
 
-                        <p class="text-secondary mb-0">
-                            {{ $course['description'] }}
-                        </p>
+                            <h3 class="h5 course-title">
+                                <a href="{{ route('courses.show', $course) }}"
+                                   class="text-decoration-none text-reset">
+                                    {{ $course->name }}
+                                </a>
+                            </h3>
 
-                    </div>
+                            <p class="text-secondary mb-0">
+                                {{ \Illuminate\Support\Str::limit($course->description, 110) }}
+                            </p>
+                        </div>
+                    @else
+                        {{-- TANPA COVER: icon di samping teks --}}
+                        <div class="course-body course-body-row">
+
+                            @if ($course->icon_url)
+                                <img src="{{ $course->icon_url }}"
+                                     alt="Icon {{ $course->name }}"
+                                     class="course-icon">
+                            @else
+                                <span class="course-icon course-icon-fallback">
+                                    {{ strtoupper(substr($course->name, 0, 1)) }}
+                                </span>
+                            @endif
+
+                            <div>
+                                <small class="course-code">{{ $course->code }}</small>
+
+                                <h3 class="h5 course-title">
+                                    <a href="{{ route('courses.show', $course) }}"
+                                       class="text-decoration-none text-reset">
+                                        {{ $course->name }}
+                                    </a>
+                                </h3>
+
+                                <p class="text-secondary mb-0">
+                                    {{ \Illuminate\Support\Str::limit($course->description, 110) }}
+                                </p>
+                            </div>
+
+                        </div>
+                    @endif
 
                 </article>
 

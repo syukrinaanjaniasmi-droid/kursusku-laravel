@@ -343,10 +343,6 @@
 
     </div>
 
-    <div class="footer">
-        &copy; {{ date('Y') }} KursusKu. All Rights Reserved.
-    </div>
-
 </div>
 
 </body>

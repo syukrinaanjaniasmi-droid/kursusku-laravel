@@ -6,6 +6,7 @@ use App\Http\Requests\StoreCourseRequest;
 use App\Http\Requests\UpdateCourseRequest;
 use App\Models\Course;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class CourseController extends Controller
 {
@@ -18,6 +19,8 @@ class CourseController extends Controller
         $allowedStatuses = ['open', 'closed', 'draft'];
 
         $courses = Course::query()
+
+            ->withCount('enrollments')
 
             // PENCARIAN KODE DAN NAMA KURSUS
             ->when($search !== '', function ($query) use ($search) {
@@ -61,7 +64,9 @@ class CourseController extends Controller
 
     public function store(StoreCourseRequest $request)
     {
-        Course::create($request->validated());
+        $data = $this->withUploads($request, $request->validated());
+
+        Course::create($data);
 
         return to_route('courses.index')
             ->with('success', 'Kursus berhasil ditambahkan.');
@@ -69,6 +74,8 @@ class CourseController extends Controller
 
     public function show(Course $course)
     {
+        $course->loadCount('enrollments');
+
         return view('courses.show', compact('course'));
     }
 
@@ -79,7 +86,9 @@ class CourseController extends Controller
 
     public function update(UpdateCourseRequest $request, Course $course)
     {
-        $course->update($request->validated());
+        $data = $this->withUploads($request, $request->validated(), $course);
+
+        $course->update($data);
 
         return to_route('courses.show', $course)
             ->with('success', 'Kursus berhasil diperbarui.');
@@ -87,9 +96,34 @@ class CourseController extends Controller
 
     public function destroy(Course $course)
     {
+        // Hapus file cover, icon, dan video dari storage
+        foreach (['cover', 'icon', 'video'] as $field) {
+            if ($course->$field) {
+                Storage::disk('public')->delete($course->$field);
+            }
+        }
+
         $course->delete();
 
         return to_route('courses.index')
             ->with('success', 'Kursus berhasil dihapus.');
+    }
+
+    private function withUploads(Request $request, array $data, ?Course $course = null): array
+    {
+        foreach (['cover', 'icon', 'video'] as $field) {
+
+            if ($request->hasFile($field)) {
+
+                if ($course && $course->$field) {
+                    Storage::disk('public')->delete($course->$field);
+                }
+
+                $data[$field] = $request->file($field)
+                    ->store("courses/{$field}", 'public');
+            }
+        }
+
+        return $data;
     }
 }

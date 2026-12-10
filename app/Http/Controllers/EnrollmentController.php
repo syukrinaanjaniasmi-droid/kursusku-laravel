@@ -97,4 +97,13 @@ class EnrollmentController extends Controller
             'remaining' => max($course->quota - $taken, 0),
         ]);
     }
+
+    public function destroy(Enrollment $enrollment)
+{
+    $enrollment->delete();
+
+    return redirect()->route('enrollments.index')
+        ->with('success', 'Pendaftaran berhasil dihapus.');
+}
+
 }

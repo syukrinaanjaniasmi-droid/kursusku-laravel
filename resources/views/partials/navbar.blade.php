@@ -177,6 +177,27 @@
                         </a>
                     </li>
 
+
+                    {{-- PESERTA --}}
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('participants.*') ? 'active' : '' }}"
+                           href="{{ route('participants.index') }}">
+                            <i class="bi bi-people"></i>
+                            Peserta
+                        </a>
+                    </li>
+
+                    {{-- AUDIT LOG (khusus admin) --}}
+                    @if (auth()->user()->role === 'admin')
+                        <li class="nav-item">
+                            <a class="nav-link {{ request()->routeIs('admin.audit-logs') ? 'active' : '' }}"
+                               href="{{ route('admin.audit-logs') }}">
+                                <i class="bi bi-journal-text"></i>
+                                Audit Log
+                            </a>
+                        </li>
+                    @endif
+
                     {{-- DASHBOARD --}}
                     <li class="nav-item">
                         <a class="nav-link {{ request()->routeIs('dashboard') ? 'active' : '' }}"

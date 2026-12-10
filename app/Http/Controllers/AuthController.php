@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\AuditLog;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -42,6 +43,8 @@ class AuthController extends Controller
 
         $request->session()->regenerate();
 
+        AuditLog::log('login', 'Login ke sistem');
+
         return redirect()->route('dashboard')
             ->with('success', 'Login berhasil! Selamat datang.');
     }
@@ -55,6 +58,9 @@ class AuthController extends Controller
 
     public function logout(Request $request)
     {
+        // Harus sebelum Auth::logout(), supaya user masih diketahui
+        AuditLog::log('logout', 'Logout dari sistem');
+
         Auth::logout();
 
         $request->session()->invalidate();
@@ -85,6 +91,8 @@ class AuthController extends Controller
 
         $user->password = Hash::make($request->password);
         $user->save();
+
+        AuditLog::log('change_password', 'Mengganti password');
 
         return back()->with('success', 'Password berhasil diperbarui.');
     }

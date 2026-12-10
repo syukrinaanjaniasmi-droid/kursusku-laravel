@@ -6,9 +6,9 @@ use App\Http\Controllers\CourseController;
 use App\Http\Controllers\EnrollmentController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\PublicRegistrationController;
-use App\Models\Course;
-use App\Models\Enrollment;
-use App\Models\Participant;
+use App\Http\Controllers\AuditLogController;
+use App\Http\Controllers\AnalyticsController;    // BARU
+use App\Http\Controllers\ParticipantController;  // BARU
 
 // ======================================
 // HALAMAN UTAMA
@@ -50,17 +50,9 @@ Route::post('/login', [AuthController::class, 'login'])
 
 Route::middleware(['auth', 'role:admin,operator'])->group(function () {
 
-    // DASHBOARD
-    Route::get('/dashboard', function () {
-        return view('dashboard', [
-            'totalCourses'      => Course::count(),
-            'openCourses'       => Course::where('status', 'open')->count(),
-            'totalParticipants' => Participant::count(),
-            'totalEnrollments'  => Enrollment::count(),
-            'latestEnrollments' => Enrollment::with(['participant', 'course'])
-                                    ->latest()->take(5)->get(),
-        ]);
-    })->name('dashboard');
+    // DASHBOARD ANALITIK (DIUBAH: sebelumnya closure)
+    Route::get('/dashboard', [AnalyticsController::class, 'index'])
+        ->name('dashboard');
 
     // TAMBAH DAN EDIT COURSE
     Route::resource('courses', CourseController::class)
@@ -69,6 +61,10 @@ Route::middleware(['auth', 'role:admin,operator'])->group(function () {
     // ENROLLMENT: lihat dan tambah
     Route::resource('enrollments', EnrollmentController::class)
         ->only(['index', 'create', 'store']);
+
+    // PESERTA: lihat dan edit (BARU)
+    Route::resource('participants', ParticipantController::class)
+        ->only(['index', 'edit', 'update']);
 
     // PROFIL
     Route::get('/profil', [AuthController::class, 'profile'])
@@ -84,13 +80,28 @@ Route::middleware(['auth', 'role:admin,operator'])->group(function () {
 });
 
 // ======================================
-// KHUSUS ADMIN: hapus course
+// KHUSUS ADMIN: hapus data dan audit log
 // ======================================
 
 Route::middleware(['auth', 'role:admin'])->group(function () {
 
+    // Hapus course
     Route::delete('/courses/{course}', [CourseController::class, 'destroy'])
         ->name('courses.destroy');
+
+    // Hapus peserta (BARU)
+    Route::delete('/participants/{participant}', [ParticipantController::class, 'destroy'])
+        ->name('participants.destroy');
+
+    // Hapus enrollment (BARU)
+    Route::delete('/enrollments/{enrollment}', [EnrollmentController::class, 'destroy'])
+        ->name('enrollments.destroy');
+
+    // Audit log (DIUBAH: dipindah ke sini supaya hanya admin)
+    Route::prefix('admin')->name('admin.')->group(function () {
+        Route::get('audit-logs', [AuditLogController::class, 'index'])
+            ->name('audit-logs');
+    });
 });
 
 // ======================================

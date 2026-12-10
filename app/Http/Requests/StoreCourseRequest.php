@@ -21,6 +21,24 @@ class StoreCourseRequest extends FormRequest
             'quota' => ['required', 'integer', 'between:1,500'],
             'start_date' => ['required', 'date'],
             'status' => ['required', 'in:draft,open,closed'],
+
+            'cover' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'icon'  => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:1024'],
+            'video' => ['nullable', 'mimes:mp4,webm', 'max:20480'],
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'cover.image' => 'Cover harus berupa gambar.',
+            'cover.mimes' => 'Cover harus JPG, JPEG, PNG, atau WEBP.',
+            'cover.max'   => 'Ukuran cover maksimal 2 MB.',
+            'icon.image'  => 'Icon harus berupa gambar.',
+            'icon.mimes'  => 'Icon harus JPG, JPEG, PNG, atau WEBP.',
+            'icon.max'    => 'Ukuran icon maksimal 1 MB.',
+            'video.mimes' => 'Video harus berformat MP4 atau WEBM.',
+            'video.max'   => 'Ukuran video maksimal 20 MB.',
         ];
     }
 }
